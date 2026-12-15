@@ -2,14 +2,34 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
-const API_URL = 'http://localhost:3000/livros'
+const API_URL = 'http://127.0.0.1:3000/livros'
 
 const moeda = (valor) =>
   Number(valor || 0).toLocaleString('pt-BR', {
     style: 'currency',
     currency: 'BRL',
   })
+function CapaLivro({ livro, className = '' }) {
+  const [imagemFalhou, setImagemFalhou] = useState(false)
 
+  return (
+    <div className={`imagem-capa ${className}`}>
+      {livro?.capa_url && !imagemFalhou ? (
+        <img
+          src={livro.capa_url}
+          alt={`Capa de ${livro.titulo}`}
+          onError={() => setImagemFalhou(true)}
+        />
+      ) : (
+        <div className="capa-placeholder">
+          <span>📖</span>
+          <small>TRACINHA DE ÓCULOS</small>
+          <strong>{livro?.titulo}</strong>
+        </div>
+      )}
+    </div>
+  )
+}
 function App() {
   const [livros, setLivros] = useState([])
   const [carregando, setCarregando] = useState(true)
@@ -110,21 +130,26 @@ function App() {
       if (itemExiste) {
         return atual.map((item) =>
           String(item.id) === String(livro.id)
-            ? { ...item, quantidade: item.quantidade + 1 }
+           ? {
+    ...item,
+    capa_url: livro.capa_url || item.capa_url || '',
+    quantidade: item.quantidade + 1,
+  }
             : item
         )
       }
 
       return [
         ...atual,
-        {
-          id: livro.id,
-          titulo: livro.titulo,
-          autor: livro.autor,
-          preco: Number(livro.preco),
-          estoque: Number(livro.quantidade),
-          quantidade: 1,
-        },
+{
+  id: livro.id,
+  titulo: livro.titulo,
+  autor: livro.autor,
+  preco: Number(livro.preco),
+  estoque: Number(livro.quantidade),
+  quantidade: 1,
+  capa_url: livro.capa_url || '',
+},
       ]
     })
 
@@ -244,16 +269,13 @@ function App() {
                 </button>
 
                 <button
-                  type="button"
-                  className="capa-destaque"
-                  onClick={() => abrirLivro(livroDestaque.id)}
-                  aria-label={`Ver detalhes de ${livroDestaque.titulo}`}
-                >
-                  <span className="capa-selo">TRACINHA DE ÓCULOS</span>
-                  <strong className="capa-titulo">{livroDestaque.titulo}</strong>
-                  <span className="capa-autor">{livroDestaque.autor}</span>
-                  <span className="capa-ornamento">✦</span>
-                </button>
+  type="button"
+  className="capa-destaque"
+  onClick={() => abrirLivro(livroDestaque.id)}
+  aria-label={`Ver detalhes de ${livroDestaque.titulo}`}
+>
+  <CapaLivro livro={livroDestaque} className="capa-banner" />
+</button>
 
                 <button
                   type="button"
@@ -382,25 +404,7 @@ function App() {
   onClick={() => abrirLivro(livro.id)}
   aria-label={`Ver detalhes de ${livro.titulo}`}
 >
-  {livro.capa_url && (
-    <img
-      src={livro.capa_url}
-      alt={`Capa do livro ${livro.titulo}`}
-      onError={(e) => {
-        e.currentTarget.style.display = "none";
-        e.currentTarget.nextElementSibling.style.display = "inline";
-      }}
-    />
-  )}
-
-  <span
-    aria-hidden="true"
-    style={{ display: livro.capa_url ? "none" : "inline" }}
-  >
-    📖
-  </span>
-
-  <small>TRACINHA DE ÓCULOS</small>
+  <CapaLivro livro={livro} className="capa-catalogo" />
   <span className="capa-link">Ver detalhes ↗</span>
 </button>
 
@@ -457,11 +461,8 @@ function App() {
             </button>
 
             <div className="capa-detalhes">
-              <span aria-hidden="true">📖</span>
-              <small>TRACINHA DE ÓCULOS</small>
-              <strong>{livroSelecionado.titulo}</strong>
-              <span className="ornamento-detalhes">✦</span>
-            </div>
+  <CapaLivro livro={livroSelecionado} className="capa-modal" />
+</div>
 
             <div className="conteudo-detalhes">
               <span className="etiqueta">UM EXEMPLAR DA NOSSA ESTANTE</span>
@@ -545,12 +546,15 @@ function App() {
                 <div className="itens-carrinho">
                   {carrinho.map((item) => (
                     <article className="item-carrinho" key={item.id}>
-                      <div className="mini-capa">📖</div>
+                    <div className="mini-capa">
+  <CapaLivro livro={item} className="capa-carrinho" />
+</div>
                       <div className="dados-item">
                         <h3>{item.titulo}</h3>
                         <p>{item.autor}</p>
-                        <strong>{moeda(item.preco)}</strong>
-                        <div className="controle-quantidade">
+<span className="preco-unitario">
+  Unitário: {moeda(item.preco)}
+</span>                        <div className="controle-quantidade">
                           <button
                             type="button"
                             onClick={() => alterarQuantidade(item.id, -1)}
@@ -723,3 +727,4 @@ function App() {
 }
 
 export default App
+
