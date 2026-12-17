@@ -10,7 +10,10 @@ const moeda = (valor) =>
     currency: 'BRL',
   })
 function CapaLivro({ livro, className = '' }) {
-  const [imagemFalhou, setImagemFalhou] = useState(false)
+  // Guarda a URL que falhou (e não um booleano): o carrossel reaproveita esta
+  // instância ao trocar de livro, então a falha de uma capa não pode valer para as outras.
+  const [urlComFalha, setUrlComFalha] = useState(null)
+  const imagemFalhou = urlComFalha === livro?.capa_url
 
   return (
     <div className={`imagem-capa ${className}`}>
@@ -18,7 +21,7 @@ function CapaLivro({ livro, className = '' }) {
         <img
           src={livro.capa_url}
           alt={`Capa de ${livro.titulo}`}
-          onError={() => setImagemFalhou(true)}
+          onError={() => setUrlComFalha(livro.capa_url)}
         />
       ) : (
         <div className="capa-placeholder">

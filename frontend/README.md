@@ -1,16 +1,23 @@
-# React + Vite
+# Tracinha de Óculos — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Vitrine da loja, feita com **React** e **Vite**. Consome a API do projeto (pasta raiz).
 
-Currently, two official plugins are available:
+## Como executar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+O site abre em `http://localhost:5173`. A API precisa estar rodando em `http://127.0.0.1:3000`
+(veja o README da raiz) e esse endereço do frontend precisa estar em `CORS_ORIGIN` da API
+(o padrão da API já aceita `localhost:5173` e `127.0.0.1:5173`).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Scripts
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento com recarga automática |
+| `npm run build` | Gera a versão de produção em `dist/` |
+| `npm run preview` | Serve a versão de produção localmente |
+| `npm run lint` | Verifica o código com ESLint |
