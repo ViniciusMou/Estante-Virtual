@@ -207,12 +207,8 @@ async function atualizar(req, res) {
             mensagem: "O ID deve ser um número inteiro maior que zero."
         });
     }
-console.log("BODY:", req.body);
-console.log("CONTENT-TYPE:", req.headers["content-type"]);
-
 
    const { titulo, autor, preco, isbn, capa_url } = req.body;
-    console.log("DADOS RECEBIDOS:", req.body);
     const erroValidacao = validarDadosAtualizacao(
     titulo,
     autor,
