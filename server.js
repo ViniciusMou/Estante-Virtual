@@ -39,7 +39,7 @@ app.use(cors({
     origin(origem, callback) {
         callback(null, !origem || origensPermitidas.includes(origem));
     },
-    methods: ["GET", "POST", "PUT", "DELETE"],
+   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
 

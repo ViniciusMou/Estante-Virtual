@@ -1,3 +1,4 @@
+
 const crypto = require("crypto");
 const { rateLimit } = require("express-rate-limit");
 
@@ -7,8 +8,7 @@ function sha256(valor) {
     return crypto.createHash("sha256").update(valor).digest();
 }
 
-// Falha na inicialização (fail closed): é preferível não subir a API a deixar
-// as rotas administrativas abertas por causa de um .env incompleto.
+// Impede a inicialização com uma chave administrativa ausente ou inválida.
 function validarConfiguracaoAdmin() {
     const chave = process.env.ADMIN_API_KEY;
 
@@ -20,21 +20,25 @@ function validarConfiguracaoAdmin() {
     }
 }
 
+// Extrai somente um token no formato Bearer.
 function extrairToken(req) {
-    const [esquema, token] = (req.get("authorization") || "").split(" ");
+    const autorizacao = req.get("authorization") || "";
+    const partes = autorizacao.trim().split(/\s+/);
 
-    if (!esquema || esquema.toLowerCase() !== "bearer" || !token) {
+    if (
+        partes.length !== 2 ||
+        partes[0].toLowerCase() !== "bearer" ||
+        !partes[1]
+    ) {
         return null;
     }
 
-    return token;
+    return partes[1];
 }
 
 function autenticarAdmin(req, res, next) {
     const token = extrairToken(req);
 
-    // Compara os hashes (tamanho fixo) com timingSafeEqual: evita tanto o
-    // vazamento por tempo de resposta quanto o erro de tamanhos diferentes.
     const valido =
         token !== null &&
         crypto.timingSafeEqual(
@@ -53,8 +57,7 @@ function autenticarAdmin(req, res, next) {
     return next();
 }
 
-// Conta apenas as respostas 401. Erros de validação (400) ou 404 de um
-// administrador legítimo não podem bloqueá-lo.
+// Limita tentativas de autenticação inválidas.
 const limitadorTentativasAdmin = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 10,
@@ -67,7 +70,7 @@ const limitadorTentativasAdmin = rateLimit({
     }
 });
 
-// Use nas rotas que alteram dados: o limitador vem antes da autenticação.
+// Aplica o limitador antes de autenticar.
 const exigirAdmin = [limitadorTentativasAdmin, autenticarAdmin];
 
 module.exports = {
