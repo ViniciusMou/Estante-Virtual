@@ -102,11 +102,17 @@ A API possui validações para os dados recebidos:
 
 O projeto utiliza MySQL para armazenar os livros.
 
+A estrutura das tabelas (`livros`, `pedidos` e `pedido_itens`) está em [`database/schema.sql`](database/schema.sql). Para criar o banco do zero:
+
+```bash
+mysql -u <usuario> -p < database/schema.sql
+```
+
 A aplicação acessa o banco com o pacote `mysql2`. As credenciais de conexão são carregadas por meio de variáveis de ambiente com o `dotenv`.
 
 ## 🔐 Variáveis de ambiente
 
-Crie um arquivo `.env` na raiz do projeto:
+Copie o `.env.example` para `.env` na raiz do projeto e preencha:
 
 ```env
 DB_HOST=127.0.0.1
@@ -114,9 +120,50 @@ DB_USER=root
 DB_PASSWORD=sua_senha
 DB_DATABASE=estante_virtual
 DB_PORT=3306
+ADMIN_API_KEY=chave_com_no_minimo_32_caracteres
+CORS_ORIGIN=
+TRUST_PROXY=
+```
+
+| Variável | Obrigatória | Descrição |
+| --- | --- | --- |
+| `ADMIN_API_KEY` | Sim | Chave das rotas administrativas. A API **não inicia** sem ela (mínimo de 32 caracteres) |
+| `CORS_ORIGIN` | Não | Origens do frontend permitidas, separadas por vírgula. Padrão: `http://localhost:5173,http://127.0.0.1:5173` |
+| `TRUST_PROXY` | Não | Número de proxies à frente da API. Só defina em produção atrás de proxy/load balancer |
+
+Para gerar uma chave:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
 O arquivo `.env` contém informações sensíveis e não deve ser enviado ao GitHub.
+
+## 🛡️ Segurança e autenticação
+
+- **Rotas públicas:** `GET /livros` e `GET /livros/:id`.
+- **Rotas administrativas** (`POST`, `PUT`, `DELETE`, `/vender` e `/entrada-estoque`) exigem o cabeçalho:
+
+```http
+Authorization: Bearer <ADMIN_API_KEY>
+```
+
+- Sem a chave, ou com chave errada, a API responde `401`.
+- Após 10 tentativas com chave inválida em 15 minutos, o IP recebe `429`.
+- Limite geral de 120 requisições por minuto por IP.
+- CORS restrito às origens de `CORS_ORIGIN`, `helmet` ativo e corpo das requisições limitado a 100 KB.
+- Erros sempre voltam em JSON, sem expor detalhes internos.
+
+Novas rotas que alteram dados (por exemplo, no módulo de pedidos) devem usar o middleware
+`exigirAdmin` de `middlewares/autenticacao.js`.
+
+## 🧪 Testes
+
+```bash
+npm test
+```
+
+Os testes de segurança não precisam de banco de dados.
 
 ## ▶️ Como executar
 

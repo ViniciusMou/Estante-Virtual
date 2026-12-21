@@ -1,2 +1,14 @@
 node_modules/
+
+# Segredos: só o .env.example (sem valores reais) deve ser versionado.
 .env
+.env.*
+!.env.example
+
+# Logs, saídas de build e arquivos de editor/SO
+*.log
+dist/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
