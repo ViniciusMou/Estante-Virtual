@@ -1,0 +1,85 @@
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--cor-fundo) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  max-width: var(--largura-conteudo);
+  margin: 0 auto;
+  padding: 14px var(--margem-lateral);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border-radius: 14px;
+  color: var(--cor-texto);
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.mascote {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.acoes {
+  display: flex;
+  gap: 12px;
+}
+
+.botao[aria-pressed='true'] {
+  background: var(--cor-roxo);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--cor-roxo-escuro);
+}
+
+.contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-verde);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* Celular: os dois botões descem para uma linha inteira e dividem o espaço. */
+@media (max-width: 640px) {
+  .conteudo {
+    flex-wrap: wrap;
+    padding-block: 10px;
+  }
+
+  .marca {
+    font-size: 1.15rem;
+  }
+
+  .acoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .botao {
+    gap: 0.4rem;
+    min-width: 0;
+    padding: 0 0.6rem;
+    font-size: 0.95rem;
+  }
+}

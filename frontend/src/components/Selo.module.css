@@ -1,0 +1,24 @@
+.selo {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--raio-pilula);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.disponivel {
+  background: var(--selo-disponivel-fundo);
+  color: var(--selo-disponivel-texto);
+}
+
+.ultimas {
+  background: var(--selo-ultimas-fundo);
+  color: var(--selo-ultimas-texto);
+}
+
+.esgotado {
+  background: var(--selo-esgotado-fundo);
+  color: var(--selo-esgotado-texto);
+}

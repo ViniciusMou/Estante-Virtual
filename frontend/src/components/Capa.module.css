@@ -1,0 +1,68 @@
+/* A capa é um container: o texto da capa tipográfica escala com o tamanho dela
+   (cqi), então a mesma capa serve na grade, no baralho e no detalhe. */
+.capa {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--raio-capa);
+  background: var(--capa-fundo);
+  color: var(--capa-texto);
+  box-shadow: 0 4px 0 var(--cor-borda-2);
+}
+
+/* Lombada: faixa mais escura à esquerda. */
+.capa::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  width: 7%;
+  background: rgb(0 0 0 / 0.16);
+  pointer-events: none;
+}
+
+.imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tipografica {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 9cqi 9cqi 8cqi 15cqi;
+  text-align: left;
+}
+
+.autor {
+  font-size: max(0.55rem, 5.4cqi);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.titulo {
+  margin-block: auto;
+  font-size: max(0.8rem, 10.5cqi);
+  font-weight: 800;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.pontos {
+  display: flex;
+  gap: 2.6cqi;
+}
+
+.pontos span {
+  width: max(5px, 3.6cqi);
+  height: max(5px, 3.6cqi);
+  border-radius: 50%;
+  background: currentColor;
+}
