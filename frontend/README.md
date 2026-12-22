@@ -50,3 +50,16 @@ conferidos na API. O carrinho antigo (`tracinha-carrinho`) é migrado uma vez.
 | `npm run build` | Gera a versão de produção em `dist/` |
 | `npm run preview` | Serve a versão de produção localmente |
 | `npm run lint` | Verifica o código com ESLint |
+| `npm test` | Roda os testes uma vez (Vitest) |
+| `npm run test:watch` | Roda os testes de novo a cada alteração |
+
+## Testes
+
+Vitest + Testing Library, com jsdom simulando o navegador (exige Node 24.15 ou mais).
+Os testes ficam ao lado do código, com o sufixo `.spec.js`/`.spec.jsx`. O sufixo `.spec` é de
+propósito: o `npm test` da raiz usa `node --test`, que descobre sozinho todo `*.test.js` do
+repositório e tentaria rodar estes também.
+
+- `lib/*.spec.js`: regras puras (selo, filtros, baralho, pilha, rotas, normalização).
+- `hooks/*.spec.js`: pilha (migração e revalidação), baralho, rotas e listagem da API.
+- `components/*.spec.jsx`: capa (inclui o bug das capas), modal acessível, checkout e indicações.
