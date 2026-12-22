@@ -1,0 +1,98 @@
+/*
+  Botões e chips compartilhados. Ficam num módulo só para não repetir as mesmas
+  regras em cada componente (o App.css antigo redefinia seletores até 5 vezes).
+*/
+
+.pilula {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 2px solid transparent;
+  border-radius: var(--raio-pilula);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.pilula:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.pilula:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.pilula:disabled {
+  cursor: not-allowed;
+  border-color: transparent;
+  background: var(--selo-esgotado-fundo);
+  color: var(--selo-esgotado-texto);
+  box-shadow: none;
+}
+
+.branco {
+  composes: pilula;
+  background: var(--cor-cartao);
+  color: var(--cor-texto);
+  box-shadow: var(--sombra-chapada);
+}
+
+.contorno {
+  composes: pilula;
+  border-color: var(--cor-borda-3);
+  background: var(--cor-cartao);
+  color: var(--cor-texto);
+}
+
+.verde {
+  composes: pilula;
+  background: var(--cor-verde);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--cor-verde-escuro);
+}
+
+.roxo {
+  composes: pilula;
+  background: var(--cor-roxo);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--cor-roxo-escuro);
+}
+
+.grande {
+  min-height: 60px;
+  font-size: 1.08rem;
+}
+
+.chip {
+  composes: pilula;
+  border-color: var(--cor-borda-4);
+  background: var(--cor-cartao);
+  color: var(--cor-texto);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--cor-roxo);
+  background: var(--cor-roxo);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--cor-roxo-escuro);
+}
+
+.link {
+  color: var(--cor-roxo);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--cor-roxo-escuro);
+}

@@ -1,0 +1,73 @@
+/*
+  Tokens de design da Tracinha de Óculos (opção C).
+
+  A fonte Nunito fica hospedada no próprio projeto (public/fonts, licença OFL),
+  em vez de vir do Google Fonts: não manda o IP do visitante para terceiros e
+  funciona offline no desenvolvimento. Só o subconjunto latino, que cobre o
+  português (acentos, ç, aspas curvas).
+*/
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/nunito-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/nunito-italico-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --fonte: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --cor-fundo: #f3ecf7;
+  --cor-texto: #2a2233;
+  --cor-texto-suave: #5e5468;
+  --cor-roxo: #654476;
+  --cor-roxo-escuro: #493253;
+  --cor-verde: #2f6b5a;
+  --cor-verde-escuro: #24564a;
+  --cor-cartao: #fffdfb;
+  --cor-borda-1: #e3d7ec;
+  --cor-borda-2: #d6c6e2;
+  --cor-borda-3: #c8b3da;
+  --cor-borda-4: #ddcde9;
+
+  --selo-disponivel-fundo: #dcefe6;
+  --selo-disponivel-texto: #24564a;
+  --selo-ultimas-fundo: #fbe3d6;
+  --selo-ultimas-texto: #8c3b2e;
+  --selo-esgotado-fundo: #e7dcef;
+  --selo-esgotado-texto: #4a4153;
+
+  --raio-pilula: 999px;
+  --raio-cartao: 26px;
+  --raio-capa: 16px;
+  --raio-secao: 28px;
+
+  --sombra-chapada: 0 3px 0 var(--cor-borda-1);
+  --foco: 3px solid var(--cor-verde);
+
+  --largura-conteudo: 1120px;
+  --margem-lateral: clamp(16px, 4vw, 32px);
+  /* Usado por scroll-margin: âncoras não ficam escondidas sob o cabeçalho fixo. */
+  --altura-cabecalho: 84px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --altura-cabecalho: 132px;
+  }
+}
