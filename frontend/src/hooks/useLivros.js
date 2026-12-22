@@ -20,10 +20,14 @@ export function useLivros({ busca = '', limite = LIMITE_PADRAO } = {}) {
 
     listarLivros({ busca, limite, pagina: 1, signal: controle.signal })
       .then(({ livros, total }) => {
+        // O abort cancela o fetch pendente, mas não uma resposta que já chegou e
+        // está sendo processada: sem esta checagem, uma busca antiga e lenta
+        // sobrescreveria a atual.
+        if (controle.signal.aborted) return
         setResultado({ chave, livros, total, pagina: 1, erro: null })
       })
       .catch((erro) => {
-        if (erro.name === 'AbortError') return
+        if (controle.signal.aborted || erro.name === 'AbortError') return
         setResultado({ ...RESULTADO_VAZIO, chave, erro })
       })
 
