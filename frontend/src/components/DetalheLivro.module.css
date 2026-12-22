@@ -1,0 +1,97 @@
+.fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgb(42 34 51 / 0.55);
+  animation: aparecer 0.18s ease-out;
+}
+
+.janela {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 28px;
+  width: min(760px, 100%);
+  padding: 28px;
+  border-radius: var(--raio-cartao);
+  background: var(--cor-cartao);
+  box-shadow: 0 6px 0 var(--cor-borda-3);
+}
+
+/* O foco cai na janela só quando não há nada focável dentro: sem contorno. */
+.janela:focus {
+  outline: none;
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.olho {
+  color: var(--cor-verde);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.titulo {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.autor {
+  color: var(--cor-texto-suave);
+}
+
+.motivo {
+  font-size: 1.12rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.preco {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 10px;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.botoes > * {
+  flex: 1 1 140px;
+}
+
+@media (max-width: 600px) {
+  .janela {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 22px;
+  }
+
+  .capa {
+    width: 150px;
+    margin: 0 auto;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}

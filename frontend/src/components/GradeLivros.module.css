@@ -1,0 +1,15 @@
+/* min(170px, 40vw): no celular cabem 2 colunas; no desktop, quantas couberem. */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 40vw), 1fr));
+  gap: 36px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 480px) {
+  .grade {
+    gap: 28px 14px;
+  }
+}
