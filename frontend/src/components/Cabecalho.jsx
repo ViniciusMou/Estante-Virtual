@@ -17,7 +17,7 @@ export default function Cabecalho({ rota, quantidadeNaPilha, aoIrInicio, aoAlter
             aoIrInicio()
           }}
         >
-          <img className={estilos.mascote} src="/mascote.png" alt="" width="48" height="48" />
+          <img className={estilos.mascote} src="/mascote.png" alt="" width="30" height="48" />
           <span>Tracinha de Óculos</span>
         </a>
 

@@ -5,6 +5,7 @@ import Capa from './Capa'
 import Selo from './Selo'
 import { IconeMais } from './Icones'
 import botoes from '../estilos/botoes.module.css'
+import modal from '../estilos/modal.module.css'
 import estilos from './DetalheLivro.module.css'
 
 export default function DetalheLivro({ livro, naPilha, aoAlternarPilha, aoFechar }) {
@@ -15,14 +16,14 @@ export default function DetalheLivro({ livro, naPilha, aoAlternarPilha, aoFechar
   // overflow da página, e o fundo escurecido cobre tudo.
   return createPortal(
     <div
-      className={estilos.fundo}
+      className={modal.fundo}
       onMouseDown={(evento) => {
         if (evento.target === evento.currentTarget) aoFechar()
       }}
     >
       <section
         ref={refJanela}
-        className={estilos.janela}
+        className={`${modal.janela} ${estilos.janela}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="detalhe-titulo"
@@ -34,7 +35,7 @@ export default function DetalheLivro({ livro, naPilha, aoAlternarPilha, aoFechar
 
         <div className={estilos.conteudo}>
           {/* Sem a frase da Tracinha (fase 2), o rótulo não promete uma opinião. */}
-          <p className={estilos.olho}>{livro.motivo ? 'A TRACINHA DIZ' : 'NO ACERVO DO SEBO'}</p>
+          <p className={modal.olho}>{livro.motivo ? 'A TRACINHA DIZ' : 'NO ACERVO DO SEBO'}</p>
           <h2 id="detalhe-titulo" className={estilos.titulo}>
             {livro.titulo}
           </h2>

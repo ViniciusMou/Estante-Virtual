@@ -1,17 +1,9 @@
-.fundo {
-  composes: fundo from '../estilos/modal.module.css';
-}
-
+/* Base da janela e do fundo em estilos/modal.module.css (combinadas no JSX). */
 .janela {
-  composes: janela from '../estilos/modal.module.css';
   display: flex;
   flex-direction: column;
   gap: 6px;
-  width: min(620px, 100%);
-}
-
-.olho {
-  composes: olho from '../estilos/modal.module.css';
+  --largura-janela: 620px;
 }
 
 .titulo {

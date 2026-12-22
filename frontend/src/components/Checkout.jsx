@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { useDialogo } from '../hooks/useDialogo'
 import { contar, formatarMoeda } from '../lib/texto'
 import botoes from '../estilos/botoes.module.css'
+import modal from '../estilos/modal.module.css'
 import estilos from './Checkout.module.css'
 
 // Os mesmos campos do checkout atual. Os campos não são controlados nem
@@ -29,20 +30,20 @@ export default function Checkout({ itens, total, aoFechar }) {
 
   return createPortal(
     <div
-      className={estilos.fundo}
+      className={modal.fundo}
       onMouseDown={(evento) => {
         if (evento.target === evento.currentTarget) aoFechar()
       }}
     >
       <section
         ref={refJanela}
-        className={estilos.janela}
+        className={`${modal.janela} ${estilos.janela}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="checkout-titulo"
         tabIndex={-1}
       >
-        <p className={estilos.olho}>QUASE LÁ!</p>
+        <p className={modal.olho}>QUASE LÁ!</p>
         <h2 id="checkout-titulo" className={estilos.titulo}>
           Levar a pilha
         </h2>

@@ -96,3 +96,11 @@
 .link:hover {
   color: var(--cor-roxo-escuro);
 }
+
+/* Quem pede menos movimento não vê os botões "pularem" no hover. */
+@media (prefers-reduced-motion: reduce) {
+  .pilula:hover:not(:disabled),
+  .pilula:active:not(:disabled) {
+    transform: none;
+  }
+}

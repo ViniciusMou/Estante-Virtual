@@ -12,8 +12,10 @@
   animation: aparecer 0.18s ease-out;
 }
 
+/* A largura vem de uma variável: cada janela define a sua sem depender da
+   ordem dos arquivos CSS no bundle. */
 .janela {
-  width: min(760px, 100%);
+  width: min(var(--largura-janela, 760px), 100%);
   padding: 28px;
   border-radius: var(--raio-cartao);
   background: var(--cor-cartao);

@@ -73,6 +73,13 @@
   box-shadow: 0 3px 0 var(--cor-roxo-escuro);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .botaoCapa:hover,
+  .botao:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
 .botao:disabled {
   background: var(--selo-esgotado-fundo);
   color: #a497b2;

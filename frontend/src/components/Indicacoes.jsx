@@ -94,7 +94,7 @@ export default function Indicacoes({ acervo, focarTitulo, idsNaPilha, contem, ao
         </h1>
 
         <div className={estilos.mascote}>
-          <img src="/mascote.png" alt="" width="140" height="140" />
+          <img src="/mascote.png" alt="" width="140" height="223" />
           <p className={estilos.balao}>
             {temHumores
               ? 'Oi! Me conta: como você quer se sentir na próxima leitura?'
