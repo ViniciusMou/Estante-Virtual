@@ -1,0 +1,125 @@
+/* Container: o cartão se reorganiza pelo espaço que ele tem (não pela tela),
+   então funciona tanto ao lado da conversa quanto embaixo dela no celular. */
+.pilhaCartoes {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+/* Os dois cartões lilás inclinados atrás do baralho. */
+.pilhaCartoes::before,
+.pilhaCartoes::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--raio-cartao);
+}
+
+.pilhaCartoes::before {
+  background: var(--cor-borda-3);
+  transform: translate(12px, 16px) rotate(3deg);
+}
+
+.pilhaCartoes::after {
+  background: var(--cor-borda-4);
+  transform: translate(-4px, 10px) rotate(-2deg);
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 30px;
+  border-radius: var(--raio-cartao);
+  background: var(--cor-cartao);
+  box-shadow: var(--sombra-chapada);
+}
+
+.corpo {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.capa {
+  flex: none;
+  width: 150px;
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.contador {
+  color: var(--cor-verde);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.titulo {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.12;
+  overflow-wrap: break-word;
+}
+
+.autor {
+  color: var(--cor-texto-suave);
+  font-size: 1.05rem;
+}
+
+.motivo {
+  margin-top: 8px;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.preco {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.botoes {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 14px;
+}
+
+@container (max-width: 460px) {
+  .cartao {
+    gap: 22px;
+    padding: 22px;
+  }
+
+  .corpo {
+    gap: 16px;
+  }
+
+  .capa {
+    width: 108px;
+  }
+
+  .titulo {
+    font-size: 1.4rem;
+  }
+
+  .preco {
+    font-size: 1.25rem;
+  }
+
+  .botoes {
+    grid-template-columns: 1fr 1fr;
+  }
+}

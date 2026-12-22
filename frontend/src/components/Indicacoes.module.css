@@ -1,0 +1,105 @@
+.indicacoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 40px 56px;
+}
+
+.conversa {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.titulo {
+  font-size: clamp(2.3rem, 1.4rem + 3vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.titulo:focus {
+  outline: none;
+}
+
+.destaque {
+  color: var(--cor-roxo);
+}
+
+.mascote {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.mascote img {
+  flex: none;
+  width: clamp(96px, 20vw, 140px);
+  height: auto;
+}
+
+.balao {
+  position: relative;
+  padding: 18px 22px;
+  border-radius: 22px;
+  background: var(--cor-cartao);
+  font-size: 1.12rem;
+  box-shadow: var(--sombra-chapada);
+}
+
+/* Bico do balão apontando para a Tracinha. */
+.balao::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -10px;
+  border: 10px solid transparent;
+  border-right-color: var(--cor-cartao);
+  border-left: 0;
+  translate: 0 -50%;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sozinho {
+  color: var(--cor-texto-suave);
+}
+
+/* Espaço para os cartões inclinados atrás do baralho. */
+.baralho {
+  padding: 4px 16px 24px 0;
+}
+
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 40px 28px;
+  border-radius: var(--raio-cartao);
+  background: var(--cor-cartao);
+  text-align: center;
+  box-shadow: var(--sombra-chapada);
+}
+
+.fimTexto {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.fimBotoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .indicacoes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
