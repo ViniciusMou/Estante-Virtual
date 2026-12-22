@@ -1,17 +1,46 @@
 # Tracinha de Óculos — Frontend
 
-Vitrine da loja, feita com **React** e **Vite**. Consome a API do projeto (pasta raiz).
+Vitrine do sebo, feita com **React 19** e **Vite 8**. Consome a API do projeto (pasta raiz).
+
+Duas telas que dividem o cabeçalho e a **pilha de leitura**:
+
+- **Indicações** (`#/`): a Tracinha mostra um baralho de livros; "Quero ler" põe na pilha.
+- **Biblioteca** (`#/biblioteca`): o acervo todo, com busca, filtros e detalhe de cada livro.
 
 ## Como executar
 
 ```bash
+cp .env.example .env    # no Windows: copy .env.example .env
 npm install
 npm run dev
 ```
 
-O site abre em `http://localhost:5173`. A API precisa estar rodando em `http://127.0.0.1:3000`
-(veja o README da raiz) e esse endereço do frontend precisa estar em `CORS_ORIGIN` da API
-(o padrão da API já aceita `localhost:5173` e `127.0.0.1:5173`).
+O site abre em `http://localhost:5173`. A API precisa estar rodando (veja o README da raiz),
+e o endereço do site precisa estar em `CORS_ORIGIN` da API (o padrão já aceita
+`localhost:5173` e `127.0.0.1:5173`).
+
+| Variável | Padrão | Para que serve |
+| --- | --- | --- |
+| `VITE_API_URL` | `http://127.0.0.1:3000` | Endereço base da API, sem `/livros` |
+
+Tudo que começa com `VITE_` vai para o JavaScript público do site. **Nunca** coloque a
+`ADMIN_API_KEY` (nem qualquer senha) aqui.
+
+## Estrutura
+
+```
+src/
+  App.jsx          compõe as telas e liga os hooks
+  components/      um componente por arquivo, cada um com seu CSS Module
+  hooks/           useLivros, usePilha, useIndicacoes, useRota, useDialogo...
+  lib/             regras puras (selo de estoque, filtros, baralho, cor da capa, pilha)
+  services/api.js  chamadas à API e normalização dos dados
+  estilos/         tokens de design, botões e base das janelas modais
+public/fonts/      Nunito hospedada no projeto (licença OFL)
+```
+
+A pilha fica no `localStorage` (`tracinha-pilha`) só com os ids; preço e estoque são sempre
+conferidos na API. O carrinho antigo (`tracinha-carrinho`) é migrado uma vez.
 
 ## Scripts
 

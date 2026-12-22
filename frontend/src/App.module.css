@@ -1,0 +1,12 @@
+.principal {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 8vw, 96px);
+  max-width: var(--largura-conteudo);
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 40px) var(--margem-lateral) 0;
+}
+
+.espacoBarra {
+  padding-bottom: 96px;
+}
