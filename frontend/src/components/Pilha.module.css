@@ -1,0 +1,165 @@
+.pilha {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  /* A âncora #pilha não fica escondida sob o cabeçalho fixo. */
+  scroll-margin-top: calc(var(--altura-cabecalho) + 16px);
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: var(--raio-secao);
+  background: var(--cor-cartao);
+  box-shadow: var(--sombra-chapada);
+}
+
+.titulo {
+  font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.subtitulo {
+  max-width: 34rem;
+  margin-top: 8px;
+  color: var(--cor-texto-suave);
+}
+
+.retirados {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 10px 18px;
+  border-radius: 16px;
+  background: var(--selo-ultimas-fundo);
+  color: var(--selo-ultimas-texto);
+  font-weight: 700;
+}
+
+.retirados button {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px 56px;
+}
+
+.vazia {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  padding: 28px;
+  border: 2px dashed var(--cor-borda-3);
+  border-radius: 20px;
+  color: var(--cor-texto-suave);
+  text-align: center;
+}
+
+.livros {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada livro é uma lombada deitada, na cor da capa, com largura e recuo
+   levemente diferentes para parecer uma pilha de verdade. */
+.livro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: var(--largura);
+  min-height: 58px;
+  margin-left: var(--recuo);
+  padding: 6px 6px 6px 22px;
+  border-radius: 10px 14px 14px 10px;
+  background: var(--fundo);
+  color: var(--texto);
+  box-shadow:
+    inset 8px 0 0 rgb(0 0 0 / 0.14),
+    0 3px 0 rgb(0 0 0 / 0.08);
+  animation: cair 0.25s ease-out;
+}
+
+.nome {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.nome > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nome strong {
+  font-weight: 800;
+}
+
+.nome span {
+  font-size: 0.82rem;
+}
+
+.tirar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  /* Derivado da cor do texto: funciona em capa clara e escura. */
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+}
+
+.tirar:hover {
+  background: color-mix(in srgb, currentColor 26%, transparent);
+}
+
+.resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quantidade {
+  color: var(--cor-texto-suave);
+}
+
+.total {
+  margin-bottom: 14px;
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.levar {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .corpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@keyframes cair {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
